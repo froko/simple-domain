@@ -179,8 +179,13 @@ release on their own.
   BOM. Follow the existing style (file-scoped namespaces with `using` directives
   inside the namespace, `this.` qualification).
 - Tests use xUnit, FluentAssertions and FakeItEasy. EventStoreDB integration
-  tests are marked with `[RunnableInDebugOnly]` and are skipped unless a
-  debugger is attached.
+  tests are marked with `[EventStoreFact]` and are skipped unless
+  `SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING` is set or a debugger is attached
+  (then `localhost:2113` is used). CI runs them in a separate job against an
+  EventStoreDB service container.
+- In CI (`GITHUB_ACTIONS=true`) all compiler and analyzer warnings are treated
+  as errors (except NuGet vulnerability advisories NU1901–NU1904), so keep the
+  build warning-free locally as well.
 - Test coverage settings are centralized in `coverage.runsettings`; the `test`
   target writes a Cobertura report to `dist/coverage/<project-name>`.
 - For .NET projects the `format` target runs `dotnet format` (writes fixes) and
@@ -193,5 +198,7 @@ release on their own.
   `Release` workflow (see [Release process](#release-process)).
 - Common tasks: `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm format`,
   `pnpm restore`, `pnpm all` (lint + build + test) and `pnpm affected`. CI runs
-  `nx format:check`, restores, then `nx affected -t lint build test`; run
-  `pnpm format` and `pnpm all` before committing.
+  `nx format:check`, restores, then `nx affected -t lint build test` and adds a
+  coverage summary to the job summary; run `pnpm format` and `pnpm all` before
+  committing. All GitHub Actions are pinned to commit SHAs with the version as a
+  comment — keep it that way when adding or updating actions.

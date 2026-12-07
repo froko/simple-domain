@@ -30,6 +30,10 @@
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <!-- Deterministic, reproducible builds with normalized source paths in CI -->
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <!-- Fail CI on any compiler/analyzer warning, but don't let newly published
+         NuGet vulnerability advisories (NU1901-NU1904) block unrelated builds or releases -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
   </PropertyGroup>
   <PropertyGroup>
     <!-- Shared NuGet package metadata; set PackageId and Description per project -->
