@@ -1,5 +1,5 @@
-apps
-libs
+packages
+examples
 docs
 
 CHANGELOG.md

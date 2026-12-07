@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    TargetFramework, ImplicitUsings, Nullable, the centralized dist/ output and
+    shared NuGet metadata are inherited from the root Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>SampleLib</PackageId>
+    <Description>Sample library packaged as a NuGet package.</Description>
+  </PropertyGroup>
+
+</Project>
