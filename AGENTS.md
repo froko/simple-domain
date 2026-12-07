@@ -51,9 +51,13 @@ Solution file: `examples/GiftcardSample.slnx`. All examples are
 
 ### `docs/` — documentation site
 
-Astro + Starlight site (Nx project `docs`). Content lives in
-`docs/src/content/docs` (`arc42`, `concepts`, `guides`, `references`). Keep the
-docs in sync when changing public framework behavior.
+Astro + Starlight site (Nx project `docs`), published to
+<https://froko.github.io/simple-domain> by the `Docs` workflow on every push to
+`main` that touches `docs/`. Content lives in `docs/src/content/docs`
+(`index.mdx`, `getting-started.md`, `documentation/`, `references.md`); internal
+links must include the `/simple-domain/` base path. The `lint` target checks the
+formatting with Prettier. Keep the docs in sync when changing public framework
+behavior.
 
 ### Naming conventions
 
@@ -141,14 +145,14 @@ Every library has a `pack` target from the `@nx/dotnet` plugin
   `PackageLicenseFile` or pack the root `LICENSE` file — NuGet does not allow
   both, and the expression is the recommended form for OSI-approved licenses.
 - Each publishable project sets its own `PackageId`, `Description` and
-  `<IsPackable>true</IsPackable>`, and references `Microsoft.SourceLink.GitHub`
-  as a private asset.
+  `<IsPackable>true</IsPackable>`. SourceLink is built into the .NET SDK; do not
+  add a `Microsoft.SourceLink.GitHub` package reference.
 - Tests, test doubles and examples must keep `<IsPackable>false</IsPackable>`.
 
 ### Release process
 
 Releases are fully automated by `semantic-release` (`.releaserc`) in the
-manually triggered `Release` workflow (`.github/workflows/release.yaml`):
+manually triggered `Release` workflow (`.github/workflows/release.yml`):
 
 1. The workflow restores, lints, builds and tests the whole workspace.
 2. `NuGet/login` exchanges the GitHub OIDC token for a short-lived nuget.org API
