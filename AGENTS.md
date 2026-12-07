@@ -131,9 +131,12 @@ Every library has a `pack` target from the `@nx/dotnet` plugin
 `.snupkg` symbols package) into `dist/`.
 
 - Shared metadata (`Authors`, `Copyright`, `PackageLicenseExpression`,
-  `PackageProjectUrl`, repository info, `PackageReadmeFile`, symbols, `Version`)
-  is set centrally in `Directory.Build.props`; the root `README.md` is packed
-  into every packable project.
+  `PackageProjectUrl`, repository info, `PackageReadmeFile`, `PackageIcon`,
+  symbols, `Version`) is set centrally in `Directory.Build.props`; the root
+  `README.md` and the package icon are packed into every packable project.
+- `assets/icon.png` is the full-size logo (also copied to `docs/src/assets/` for
+  the docs site). `assets/nuget-icon.png` is a 128×128 version of it, packed as
+  `icon.png` as recommended by NuGet. Regenerate it whenever the logo changes.
 - The license is declared with the SPDX expression `MIT`. Do not add
   `PackageLicenseFile` or pack the root `LICENSE` file — NuGet does not allow
   both, and the expression is the recommended form for OSI-approved licenses.

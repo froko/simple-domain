@@ -37,11 +37,14 @@
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Include="$(RepoRoot)README.md" Pack="true" PackagePath="\" Visible="false" />
+    <!-- 128x128 version of assets/icon.png, as recommended by NuGet -->
+    <None Include="$(RepoRoot)assets/nuget-icon.png" Pack="true" PackagePath="\icon.png" Visible="false" />
   </ItemGroup>
   <PropertyGroup>
     <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
