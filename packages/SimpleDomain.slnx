@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/simple-domain-event-store-facts/">
+    <Project Path="simple-domain-event-store-facts/SimpleDomain.EventStore.Facts.csproj" />
+  </Folder>
+  <Folder Name="/simple-domain-event-store/">
+    <Project Path="simple-domain-event-store/SimpleDomain.EventStore.csproj" />
+  </Folder>
+  <Folder Name="/simple-domain-facts/">
+    <Project Path="simple-domain-facts/SimpleDomain.Facts.csproj" />
+  </Folder>
+  <Folder Name="/simple-domain-test-doubles/">
+    <Project Path="simple-domain-test-doubles/SimpleDomain.TestDoubles.csproj" />
+  </Folder>
+  <Folder Name="/simple-domain-test-harness/">
+    <Project Path="simple-domain-test-harness/SimpleDomain.TestHarness.csproj" />
+  </Folder>
+  <Folder Name="/simple-domain/">
+    <Project Path="simple-domain/SimpleDomain.csproj" />
+  </Folder>
+</Solution>

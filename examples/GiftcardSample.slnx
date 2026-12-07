@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/giftcard-sample-facts/">
+    <Project Path="giftcard-sample-facts/GiftcardSample.Facts.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample-mass-transit-specifications/">
+    <Project Path="giftcard-sample-mass-transit-specifications/GiftcardSample.MassTransit.Specifications.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample-mass-transit/">
+    <Project Path="giftcard-sample-mass-transit/GiftcardSample.MassTransit.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample-no-bus-specifications/">
+    <Project Path="giftcard-sample-no-bus-specifications/GiftcardSample.NoBus.Specifications.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample-no-bus/">
+    <Project Path="giftcard-sample-no-bus/GiftcardSample.NoBus.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample-rx-specifications/">
+    <Project Path="giftcard-sample-rx-specifications/GiftcardSample.Rx.Specifications.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample-rx/">
+    <Project Path="giftcard-sample-rx/GiftcardSample.Rx.csproj" />
+  </Folder>
+  <Folder Name="/giftcard-sample/">
+    <Project Path="giftcard-sample/GiftcardSample.csproj" />
+  </Folder>
+</Solution>

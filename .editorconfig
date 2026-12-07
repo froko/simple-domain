@@ -63,8 +63,8 @@ dotnet_diagnostic.CA1711.severity = none
 # Identifiers should not match keywords
 dotnet_diagnostic.CA1716.severity = none
 
-# Test projects (e.g. my-lib-tests/, MyLib.Tests/, tests/)
-[{**/*-tests/**.cs,**/*.Tests/**.cs,**/tests/**.cs}]
+# Test projects (e.g. my-lib-tests/, MyLib.Tests/, tests/), test support and sample code
+[{**/*-tests/**.cs,**/*.Tests/**.cs,**/tests/**.cs,**/*-facts/**.cs,**/*-specifications/**.cs,**/*-test-doubles/**.cs,examples/**.cs}]
 # Missing XML comment for publicly visible type or member
 dotnet_diagnostic.CS1591.severity = none
 # Identifiers should not contain underscores (Method_Scenario test names)

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>GiftcardSample</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\giftcard-sample\GiftcardSample.csproj" />
+    <ProjectReference Include="..\..\packages\simple-domain\SimpleDomain.csproj" />
+  </ItemGroup>
+
+</Project>
