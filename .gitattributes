@@ -1,0 +1,92 @@
+# Normalize all text files to LF in the repo and working tree
+*                 text=auto eol=lf
+
+# Documents
+*.md              text diff=markdown
+*.mdx             text diff=markdown
+*.pdf             binary
+
+# Graphics
+*.png             binary
+*.jpg             binary
+*.jpeg            binary
+*.gif             binary
+*.webp            binary
+*.avif            binary
+*.bmp             binary
+*.ico             binary
+*.tif             binary
+*.tiff            binary
+*.svg             text
+
+# Audio / Video
+*.mp3             binary
+*.m4a             binary
+*.ogg             binary
+*.wav             binary
+*.flac            binary
+*.mid             binary
+*.midi            binary
+*.mp4             binary
+*.m4v             binary
+*.mov             binary
+*.webm            binary
+*.avi             binary
+*.mpeg            binary
+*.mpg             binary
+*.ogv             binary
+
+# Archives
+*.7z              binary
+*.gz              binary
+*.tar             binary
+*.zip             binary
+*.rar             binary
+*.jar             binary
+
+# Fonts
+*.ttf             binary
+*.otf             binary
+*.eot             binary
+*.woff            binary
+*.woff2           binary
+
+# Binaries
+*.wasm            binary
+*.dll             binary
+*.exe             binary
+
+# Scripts
+*.sh              text eol=lf diff=bash
+*.bat             text eol=crlf
+*.cmd             text eol=crlf
+*.ps1             text eol=lf
+
+#
+# Web projects
+#
+*.css             text diff=css
+*.scss            text diff=css
+*.htm             text diff=html
+*.html            text diff=html
+
+package-lock.json linguist-generated
+pnpm-lock.yaml    linguist-generated
+yarn.lock         linguist-generated
+tsconfig*.json    linguist-language=JSON-with-Comments
+
+#
+# .NET
+#
+*.cs              text diff=csharp
+*.razor           text diff=html
+*.cshtml          text diff=html
+*.nupkg           binary
+*.snk             binary
+*.pfx             binary
+
+#
+# Misc
+#
+.vscode/*.json    linguist-language=JSON-with-Comments
+CHANGELOG.md      export-ignore

@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+out/
+[Aa]rtifacts/
+[Bb]in/
+[Oo]bj/
+*.tsbuildinfo
+*.nupkg
+*.snupkg
+
+# Test & coverage
+coverage/
+TestResults/
+playwright-report/
+test-results/
+BenchmarkDotNet.Artifacts/
+
+# Editors
+.idea/
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# User-specific files
+*.suo
+*.user
+*.rsuser
+
+# Tooling / framework caches
+.nx/cache
+.nx/migrate-runs
+.nx/workspace-data
+.claude/worktrees
+.claude/settings.local.json
+.turbo/
+.eslintcache
+.astro/
+.next/
+.svelte-kit/
+.angular/
+.vercel/
+.cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
