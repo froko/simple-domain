@@ -7,75 +7,66 @@ others). Tools that look for their own instruction file (e.g. Claude Code's
 `CLAUDE.md` or GitHub Copilot's `.github/copilot-instructions.md`) can point to
 this file instead of duplicating its contents.
 
-For full project documentation, see [`README.md`](./README.md).
+**SimpleDomain** is a .NET framework which supports DDD, CQRS and Event
+Sourcing. It is published as a set of NuGet packages. The repository is an Nx +
+pnpm monorepo containing the .NET projects and an Astro (Starlight)
+documentation site. See [`README.md`](./README.md) and the docs in
+[`docs/`](./docs) for more.
 
 ## Workspace layout
 
-This template supports two use cases. Choose folders based on what the repo is
-building, and make sure the chosen folders are registered in
-`pnpm-workspace.yaml`:
+The workspace uses the **publishable NuGet library** layout. The folders are
+registered in `pnpm-workspace.yaml` (`packages/*`, `examples/*`, `docs`) and
+ignored by Prettier via `.prettierignore`. There are no `apps/` or `libs/`
+folders — do not create them.
 
-- **Applications** (default): `apps/` for deployable applications, `libs/` for
-  internal libraries consumed within the repo. `apps/*` and `libs/*` are already
-  registered.
-- **Publishable NuGet libraries**: `packages/` for libraries that are packed and
-  published as NuGet packages, `examples/` for sample apps that consume them.
-  Register `packages/*` and `examples/*` in `pnpm-workspace.yaml` before adding
-  projects there.
+### `packages/` — framework libraries and their tests
 
-## Converting to a publishable NuGet library workspace
+Solution file: `packages/SimpleDomain.slnx`.
 
-When the user asks to convert the workspace from the default application layout
-(`apps/` + `libs/`) to a publishable NuGet library layout (`packages/` +
-`examples/`), perform **all** of the following steps. The folder names appear in
-several places — missing any one of them leaves the workspace in an inconsistent
-state.
+| Nx project                        | Project file                           | Purpose                                                                                   |
+| --------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `simple-domain`                   | `SimpleDomain.csproj`                  | Core framework (aggregate roots, event sourcing, repository, DI setup). **NuGet package** |
+| `simple-domain-event-store`       | `SimpleDomain.EventStore.csproj`       | EventStoreDB persistence for SimpleDomain. **NuGet package**                              |
+| `simple-domain-test-harness`      | `SimpleDomain.TestHarness.csproj`      | Harness for testing event sourced aggregate roots. **NuGet package**                      |
+| `simple-domain-test-doubles`      | `SimpleDomain.TestDoubles.csproj`      | Shared test doubles (aggregates, events, snapshots); internal, not packable               |
+| `simple-domain-facts`             | `SimpleDomain.Facts.csproj`            | xUnit tests for `simple-domain`                                                           |
+| `simple-domain-event-store-facts` | `SimpleDomain.EventStore.Facts.csproj` | xUnit tests for `simple-domain-event-store`                                               |
 
-1. **`pnpm-workspace.yaml`** — replace the `apps/*` and `libs/*` globs with
-   `packages/*` and `examples/*` (keep `docs`):
+### `examples/` — Giftcard sample showing how to consume the framework
 
-   ```yaml
-   packages:
-     - 'packages/*'
-     - 'examples/*'
-     - 'docs'
-   ```
+Solution file: `examples/GiftcardSample.slnx`. All examples are
+`IsPackable=false` and reference the packages via `ProjectReference`.
 
-2. **`.prettierignore`** — replace the `apps` and `libs` lines with `packages`
-   and `examples` (keep `docs` and the other entries) so the new folders are
-   ignored exactly as the old ones were:
+| Nx project                                    | Purpose                                                     |
+| --------------------------------------------- | ----------------------------------------------------------- |
+| `giftcard-sample`                             | Giftcard domain (aggregate, commands, events, read store)   |
+| `giftcard-sample-facts`                       | Unit tests for the domain, using `SimpleDomain.TestHarness` |
+| `giftcard-sample-no-bus`                      | Wiring without a message bus (use cases called directly)    |
+| `giftcard-sample-no-bus-specifications`       | LambdaTale specifications for the no-bus variant            |
+| `giftcard-sample-rx`                          | Wiring with an in-process Rx (`System.Reactive`) bus        |
+| `giftcard-sample-rx-specifications`           | LambdaTale specifications for the Rx variant                |
+| `giftcard-sample-mass-transit`                | Wiring with MassTransit command and event handlers          |
+| `giftcard-sample-mass-transit-specifications` | LambdaTale specifications for the MassTransit variant       |
 
-   ```
-   packages
-   examples
-   docs
+### `docs/` — documentation site
 
-   CHANGELOG.md
-   pnpm-lock.yaml
-   ```
+Astro + Starlight site (Nx project `docs`). Content lives in
+`docs/src/content/docs` (`arc42`, `concepts`, `guides`, `references`). Keep the
+docs in sync when changing public framework behavior.
 
-3. **Move existing .NET projects.** Relocate any libraries from `libs/` into
-   `packages/` and any applications from `apps/` into `examples/` (the sample
-   ships in `libs/sample-lib` and `libs/sample-lib-tests`). Use `git mv` so
-   history is preserved, then fix the relative `$schema` path and any
-   `ProjectReference`/`reference` paths in the moved `project.json` and
-   `.csproj` files. If the user prefers a clean slate, delete the samples and
-   scaffold fresh projects with the wrapper script instead.
+### Naming conventions
 
-4. **Make libraries packable.** For each project under `packages/`, set the
-   NuGet metadata (`PackageId`, `Authors`, `Description`, …) and ensure
-   `<IsPackable>true</IsPackable>` (the default for class libraries; keep test
-   projects `IsPackable=false`). Shared metadata can go centrally in
-   `Directory.Build.props`. See
-   [Publishing NuGet packages](#publishing-nuget-packages).
-
-5. **Remove now-empty `apps/`/`libs/` folders** once their projects have moved.
-
-6. **Restore and verify.** Run `pnpm restore`, then `pnpm build`, `pnpm test`,
-   and `pnpm format` to confirm the workspace is consistent after the move.
-
-After the conversion, create new projects in `packages/` (libraries/tests) and
-`examples/` (sample apps), not `apps/`/`libs/`.
+- Folders/Nx project names are kebab-case (`simple-domain-event-store`);
+  assemblies and `PackageId`s are PascalCase with dots
+  (`SimpleDomain.EventStore`).
+- Test projects for framework packages use the `-facts` / `.Facts` suffix.
+  Behavior specifications for examples use the `-specifications` /
+  `.Specifications` suffix (written with `bbv.LambdaTale`).
+- Most projects set `RootNamespace` to `SimpleDomain` (packages) or
+  `GiftcardSample` (examples) so that sub-projects share one namespace.
+- Packages expose internals to their test projects via
+  `<InternalsVisibleTo Include="….Facts" />`.
 
 ## Creating new .NET projects
 
@@ -83,15 +74,10 @@ After the conversion, create new projects in `packages/` (libraries/tests) and
 directly.**
 
 ```bash
-# Application workspace
-scripts/new-dotnet-project.sh classlib -o libs/my-lib -n MyLib              # internal library
-scripts/new-dotnet-project.sh webapi   -o apps/my-api -n MyApi              # application
-scripts/new-dotnet-project.sh xunit    -o libs/my-lib-tests -n MyLib.Tests  # test project
-
-# Publishable NuGet library workspace
-scripts/new-dotnet-project.sh classlib -o packages/my-package -n MyPackage                # publishable package
-scripts/new-dotnet-project.sh xunit    -o packages/my-package-tests -n MyPackage.Tests    # test project
-scripts/new-dotnet-project.sh console  -o examples/my-package-sample -n MyPackage.Sample  # sample app
+scripts/new-dotnet-project.sh classlib -o packages/simple-domain-foo -n SimpleDomain.Foo                  # publishable package
+scripts/new-dotnet-project.sh xunit    -o packages/simple-domain-foo-facts -n SimpleDomain.Foo.Facts      # test project
+scripts/new-dotnet-project.sh classlib -o examples/giftcard-sample-foo -n GiftcardSample.Foo              # sample
+scripts/new-dotnet-project.sh xunit    -o examples/giftcard-sample-foo-specifications -n GiftcardSample.Foo.Specifications
 ```
 
 The script runs the same `dotnet new` command and then:
@@ -105,6 +91,16 @@ The script runs the same `dotnet new` command and then:
 Using `dotnet new` on its own skips both steps and produces a project without
 the expected `format`/`lint`/`test` targets and with settings that conflict with
 the repo-wide defaults.
+
+- Test projects are detected from the template (`xunit`/`nunit`/`mstest`) or an
+  output directory ending in `-tests`. Because this repo uses the `-facts` and
+  `-specifications` suffixes, pass `TEST_PROJECT=1` when the template is not a
+  test template.
+- Any extra arguments are passed straight through to `dotnet new`.
+- The script does **not** update the solution files. Add new projects to
+  `packages/SimpleDomain.slnx` or `examples/GiftcardSample.slnx`
+  (`dotnet sln <file> add <csproj>`).
+- After creating (or pulling) .NET projects, run `pnpm restore` once.
 
 ### How the generated `.csproj` is tidied
 
@@ -128,36 +124,49 @@ re-declare the globally-inherited properties, and never put a `Version` on a
 `<PackageReference>` — add/update the `<PackageVersion>` in
 `Directory.Packages.props` instead.
 
-- Test projects are detected from the template (`xunit`/`nunit`/`mstest`) or an
-  output directory ending in `-tests`. Override with `TEST_PROJECT=1` /
-  `TEST_PROJECT=0`.
-- Any extra arguments are passed straight through to `dotnet new`.
-- Place projects in the folder that matches the use case (see Workspace layout).
-- After creating (or pulling) .NET projects, run `pnpm restore` once.
-
 ## Publishing NuGet packages
 
-For the publishable-library use case, every library has a `pack` target from the
-`@nx/dotnet` plugin (`nx pack <project>` or `nx run-many -t pack`) that builds a
-`.nupkg` into `dist/`. Set package metadata (`PackageId`, `Authors`,
-`Description`, …) in the `.csproj` or centrally in `Directory.Build.props`.
+Every library has a `pack` target from the `@nx/dotnet` plugin
+(`nx pack <project>` or `nx run-many -t pack`) that builds a `.nupkg` (plus a
+`.snupkg` symbols package) into `dist/`.
+
+- Shared metadata (`Authors`, `Copyright`, `PackageLicenseExpression`,
+  `PackageProjectUrl`, repository info, `PackageReadmeFile`, symbols, `Version`)
+  is set centrally in `Directory.Build.props`; the root `README.md` is packed
+  into every packable project.
+- The license is declared with the SPDX expression `MIT`. Do not add
+  `PackageLicenseFile` or pack the root `LICENSE` file — NuGet does not allow
+  both, and the expression is the recommended form for OSI-approved licenses.
+- Each publishable project sets its own `PackageId`, `Description` and
+  `<IsPackable>true</IsPackable>`, and references `Microsoft.SourceLink.GitHub`
+  as a private asset.
+- Tests, test doubles and examples must keep `<IsPackable>false</IsPackable>`.
 
 ## Conventions
 
-- This is an Nx + pnpm monorepo containing .NET projects and an Astro docs site.
-- Shared .NET defaults (`TargetFramework`, `Nullable`, `ImplicitUsings`, central
-  `dist/` output) live in the root `Directory.Build.props` — do not duplicate
-  them per project.
+- Shared .NET defaults (`TargetFramework` = `net10.0`, `Nullable`,
+  `ImplicitUsings`, central `dist/` output) live in the root
+  `Directory.Build.props` — do not duplicate them per project. The SDK version
+  is pinned in `global.json`.
 - Code style and analyzer rules live in `.editorconfig` and are enforced during
   build (`EnforceCodeStyleInBuild`, `GenerateDocumentationFile`). Public members
   of non-test projects need XML doc comments (CS1591); C# files are UTF-8 with
-  BOM.
+  BOM. Follow the existing style (file-scoped namespaces with `using` directives
+  inside the namespace, `this.` qualification).
+- Tests use xUnit, FluentAssertions and FakeItEasy. EventStoreDB integration
+  tests are marked with `[RunnableInDebugOnly]` and are skipped unless a
+  debugger is attached.
 - Test coverage settings are centralized in `coverage.runsettings`; the `test`
   target writes a Cobertura report to `dist/coverage/<project-name>`.
 - For .NET projects the `format` target runs `dotnet format` (writes fixes) and
   the `lint` target runs `dotnet format --verify-no-changes --no-restore` (fails
   if the code is not formatted). Both live in each project's `project.json`.
-- Commit messages follow
-  [Conventional Commits](https://www.conventionalcommits.org/).
+  Non-.NET files are formatted with Prettier (`@froko/prettier-config`).
+- Commit messages and PR titles follow
+  [Conventional Commits](https://www.conventionalcommits.org/) (enforced on
+  PRs). Releases are created by `semantic-release` via the manually triggered
+  `Release` workflow (`main`, and `develop` as `beta` prerelease).
 - Common tasks: `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm format`,
-  `pnpm restore` (each maps to an `nx run-many` target).
+  `pnpm restore`, `pnpm all` (lint + build + test) and `pnpm affected`. CI runs
+  `nx format:check`, restores, then `nx affected -t lint build test`; run
+  `pnpm format` and `pnpm all` before committing.

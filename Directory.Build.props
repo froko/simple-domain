@@ -29,7 +29,13 @@
   <PropertyGroup>
     <!-- Shared NuGet package metadata; set PackageId and Description per project -->
     <Authors>Patrick Ineichen</Authors>
+    <Copyright>Copyright (c) Patrick Ineichen</Copyright>
+    <!-- Use the SPDX expression for OSI-approved licenses; LICENSE in the repo root is for GitHub -->
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/froko/simple-domain</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/froko/simple-domain.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
