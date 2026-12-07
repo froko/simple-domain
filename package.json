@@ -1,11 +1,11 @@
 {
-  "name": "nx-dotnet-monorepo",
-  "version": "0.0.1",
-  "description": ".NET/JS Monorepo starter project with Nx",
+  "name": "simple-domain",
+  "version": "3.0.0",
+  "description": "A framework which supports DDD, CQRS and EventSourcing",
   "author": "Patrick Ineichen",
   "repository": {
     "type": "git",
-    "url": "https://github.com/froko/nx-dotnet-monorepo.git"
+    "url": "https://github.com/froko/simple-domain.git"
   },
   "license": "MIT",
   "scripts": {

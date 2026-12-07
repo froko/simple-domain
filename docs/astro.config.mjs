@@ -19,12 +19,12 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'nx-dotnet-monorepo',
+      title: 'simple-domain',
       social: [
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/froko/nx-dotnet-monorepo',
+          href: 'https://github.com/froko/simple-domain',
         },
       ],
       sidebar: [
