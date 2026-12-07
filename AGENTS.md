@@ -145,6 +145,28 @@ Every library has a `pack` target from the `@nx/dotnet` plugin
   as a private asset.
 - Tests, test doubles and examples must keep `<IsPackable>false</IsPackable>`.
 
+### Release process
+
+Releases are fully automated by `semantic-release` (`.releaserc`) in the
+manually triggered `Release` workflow (`.github/workflows/release.yaml`):
+
+1. The workflow restores, lints, builds and tests the whole workspace.
+2. `NuGet/login` exchanges the GitHub OIDC token for a short-lived nuget.org API
+   key (NuGet trusted publishing — no long-lived API key secret).
+3. `semantic-release` calculates the next version from the Conventional Commits
+   since the last `vX.Y.Z` tag (`main` → release, `develop` → `-beta.N`
+   prerelease).
+4. `scripts/release.sh prepare <version>` writes the version into
+   `Directory.Build.props` and packs all packable projects into `dist/packages`.
+5. The version bump (`Directory.Build.props`, `package.json`) and `CHANGELOG.md`
+   are committed, the tag is pushed, `scripts/release.sh publish` pushes the
+   packages to nuget.org and a GitHub release is created.
+
+Never edit `<Version>` in `Directory.Build.props` by hand. Use `feat:`/`fix:`
+for minor/patch releases and a `BREAKING CHANGE:` footer (or `!`) for major
+releases. Commit types like `docs`, `build`, `ci` and `chore` do not trigger a
+release on their own.
+
 ## Conventions
 
 - Shared .NET defaults (`TargetFramework` = `net10.0`, `Nullable`,
@@ -168,7 +190,7 @@ Every library has a `pack` target from the `@nx/dotnet` plugin
 - Commit messages and PR titles follow
   [Conventional Commits](https://www.conventionalcommits.org/) (enforced on
   PRs). Releases are created by `semantic-release` via the manually triggered
-  `Release` workflow (`main`, and `develop` as `beta` prerelease).
+  `Release` workflow (see [Release process](#release-process)).
 - Common tasks: `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm format`,
   `pnpm restore`, `pnpm all` (lint + build + test) and `pnpm affected`. CI runs
   `nx format:check`, restores, then `nx affected -t lint build test`; run
