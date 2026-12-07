@@ -17,7 +17,7 @@ public class GuardTests
         const string? Argument = default;
 
         var guard = () => Guard.NotNullOrEmpty(() => Argument!);
-        guard.Should().Throw<ArgumentException>().WithMessage("Parameter must be null");
+        guard.Should().Throw<ArgumentNullException>().WithMessage("Parameter must not be null");
     }
 
     [Fact]
@@ -26,7 +26,7 @@ public class GuardTests
         const string Argument = "";
 
         var guard = () => Guard.NotNullOrEmpty(() => Argument);
-        guard.Should().Throw<ArgumentException>().WithMessage("Parameter must be empty");
+        guard.Should().Throw<ArgumentException>().WithMessage("Parameter must not be empty");
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public class GuardTests
     {
         const int State = 5;
 
-        var guard = () => Guard.Argument(() => State < 5, "State must be smaller than 5");
-        guard.Should().Throw<ArgumentException>().WithMessage("State must be smaller than 5");
+        var guard = () => Guard.State(() => State < 5, "State must be smaller than 5");
+        guard.Should().Throw<InvalidOperationException>().WithMessage("State must be smaller than 5");
     }
 }

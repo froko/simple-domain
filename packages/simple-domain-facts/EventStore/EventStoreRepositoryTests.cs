@@ -153,4 +153,20 @@ public class EventStoreRepositoryTests
 
         A.CallTo(() => this.eventStream.SaveSnapshot(A<ISnapshot>._, default)).MustHaveHappened();
     }
+
+    [Fact]
+    public async Task DoesNotSaveSnapshotWhenAggregateRootDoesNotSupportSnapshots()
+    {
+        A.CallTo(() => this.eventStore.OpenStream<NoSnapshotEventSourcedAggregateRoot>(AggregateId, default))
+            .Returns(this.eventStream);
+        A.CallTo(() => this.configuration.GetSnapshotStrategy<NoSnapshotEventSourcedAggregateRoot>())
+            .Returns(new SnapshotStrategy(10));
+
+        var aggregateRoot = new NoSnapshotEventSourcedAggregateRoot(AggregateId).WithVersion(10);
+
+        var save = () => this.testee.Save(aggregateRoot, _ => Task.CompletedTask);
+
+        await save.Should().NotThrowAsync();
+        A.CallTo(() => this.eventStream.SaveSnapshot(A<ISnapshot>._, default)).MustNotHaveHappened();
+    }
 }

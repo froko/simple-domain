@@ -80,13 +80,16 @@ public class EventStoreRepository(IEventStore eventStore, IHaveEventStoreConfigu
     private Task SaveSnapshotIfRequired<TAggregateRoot>(
         TAggregateRoot aggregateRoot,
         CancellationToken cancellationToken)
-        where TAggregateRoot : EventSourcedAggregateRoot =>
-        configuration.GetSnapshotStrategy<TAggregateRoot>().NeedsSnapshot(aggregateRoot)
-            ? this.SaveSnapshot<TAggregateRoot>(
-                aggregateRoot.Id,
-                aggregateRoot.CreateSnapshot(),
-                cancellationToken)
-            : Task.CompletedTask;
+        where TAggregateRoot : EventSourcedAggregateRoot
+    {
+        if (!configuration.GetSnapshotStrategy<TAggregateRoot>().NeedsSnapshot(aggregateRoot))
+            return Task.CompletedTask;
+
+        var snapshot = aggregateRoot.CreateSnapshot();
+        return snapshot is null
+            ? Task.CompletedTask
+            : this.SaveSnapshot<TAggregateRoot>(aggregateRoot.Id, snapshot, cancellationToken);
+    }
 
     private async Task SaveSnapshot<TAggregateRoot>(
         string aggregateId,

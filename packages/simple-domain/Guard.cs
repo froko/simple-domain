@@ -16,9 +16,9 @@ public static class Guard
     public static void NotNullOrEmpty(Expression<Func<string>> argumentExpression)
     {
         var value = GetValue(argumentExpression) ??
-                    throw new ArgumentNullException(GetParameterName(argumentExpression), "Parameter must be null");
+                    throw new ArgumentNullException(GetParameterName(argumentExpression), "Parameter must not be null");
         if (value.Length == 0)
-            throw new ArgumentException("Parameter must be empty", GetParameterName(argumentExpression));
+            throw new ArgumentException("Parameter must not be empty", GetParameterName(argumentExpression));
     }
 
     /// <summary>

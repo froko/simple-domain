@@ -27,8 +27,10 @@ public abstract class EventSourcedAggregateRoot : AggregateRoot, INeedVersion
     /// <summary>
     /// Creates a snapshot of this aggregate root.
     /// </summary>
-    /// <returns></returns>
-    public virtual ISnapshot CreateSnapshot() => null!;
+    /// <returns>
+    /// The snapshot or <c>null</c> if this aggregate root does not support snapshots (default).
+    /// </returns>
+    public virtual ISnapshot? CreateSnapshot() => null;
 
     /// <summary>
     /// Builds up the aggregate root from a snapshot.
