@@ -182,7 +182,7 @@ scripts/    helper scripts (e.g. new-dotnet-project.sh)
 ### Prerequisites
 
 - .NET SDK 10 (pinned in `global.json`)
-- Node.js 24 (see `.nvmrc`) and pnpm
+- Node.js 26 (see `.nvmrc`) and pnpm
 - Optional: a local EventStoreDB on `localhost:2113` for the EventStore
   integration tests (they only run with a debugger attached)
 
