@@ -183,8 +183,14 @@ scripts/    helper scripts (e.g. new-dotnet-project.sh)
 
 - .NET SDK 10 (pinned in `global.json`)
 - Node.js 26 (see `.nvmrc`) and pnpm
-- Optional: a local EventStoreDB on `localhost:2113` for the EventStore
-  integration tests (they only run with a debugger attached)
+- Optional: an EventStoreDB for the EventStore integration tests. They are
+  skipped unless `SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING` is set (or a
+  debugger is attached, which uses `localhost:2113`):
+
+  ```bash
+  docker run -d -p 2113:2113 -e EVENTSTORE_INSECURE=true -e EVENTSTORE_MEM_DB=true eventstore/eventstore:24.10
+  SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING="esdb://localhost:2113?tls=false" pnpm exec nx test simple-domain-event-store-facts
+  ```
 
 ### Common tasks
 

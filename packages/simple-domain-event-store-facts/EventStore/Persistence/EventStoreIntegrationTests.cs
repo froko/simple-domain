@@ -8,7 +8,7 @@ using Xunit;
 
 public class EventStoreIntegrationTests : IAsyncLifetime
 {
-    private const string ConnectionString = "esdb://admin:changeit@localhost:2113?tls=false&tlsVerifyCert=false";
+    private static readonly string ConnectionString = EventStoreFactAttribute.ConnectionString;
     private const string AggregateId = "7890";
 
     private static string MyAggregateRootName => $"{nameof(MyEventSourcedAggregateRoot)}-{AggregateId}";
@@ -29,7 +29,7 @@ public class EventStoreIntegrationTests : IAsyncLifetime
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    [RunnableInDebugOnly]
+    [EventStoreFact]
     public async Task AppendsAndReplaysAllEvents()
     {
         var aggregateRoot = new MyEventSourcedAggregateRoot(AggregateId);
@@ -53,7 +53,7 @@ public class EventStoreIntegrationTests : IAsyncLifetime
         events.Should().Contain(e => (e as MyEvent)!.Value == 22);
     }
 
-    [RunnableInDebugOnly]
+    [EventStoreFact]
     public async Task AppendsAndReplaysEventsFromLatestSnapshot()
     {
         var aggregateRoot = new OtherEventSourceAggregateRoot(AggregateId);
@@ -95,7 +95,7 @@ public class EventStoreIntegrationTests : IAsyncLifetime
         eventHistorySinceLatestSnapshot.Should().Contain(e => (e as OtherEvent)!.Value == 77);
     }
 
-    [RunnableInDebugOnly]
+    [EventStoreFact]
     public async Task ReplaysAllEventsInOrderOfOccurrence()
     {
         var myEventSourcedAggregateRoot = new MyEventSourcedAggregateRoot("my-1");
