@@ -21,7 +21,7 @@ internal class InMemoryEventStore(IHaveEventStoreConfiguration configuration) : 
         CancellationToken cancellationToken)
     {
         var eventDescriptors = configuration.Get<List<EventDescriptor>>(EventDescriptors);
-        foreach (var eventDescriptor in eventDescriptors.OrderBy(e => e.Timestamp))
+        foreach (var eventDescriptor in eventDescriptors.ToList())
             await publishEvent(eventDescriptor.Event, cancellationToken);
     }
 }

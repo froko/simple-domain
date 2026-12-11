@@ -86,45 +86,35 @@ public class InMemoryIntegrationTests
     }
 
     [Fact]
-    public async Task ReplaysAllEventsInOrderOfOccurrence()
+    public async Task ReplaysAllEventsInOrderOfStorage()
     {
         var myEventSourcedAggregateRoot = new MyEventSourcedAggregateRoot("my-1");
         var otherEventSourceAggregateRoot = new OtherEventSourceAggregateRoot("other-1");
 
+        // Order of occurrence (timestamps): 11, 111, 22
         myEventSourcedAggregateRoot.ChangeValue(11);
-        await Task.Delay(1);
-        myEventSourcedAggregateRoot.ChangeValue(22);
-        await Task.Delay(1);
+        await Task.Delay(10);
         otherEventSourceAggregateRoot.ChangeValue(111);
-        await Task.Delay(1);
-        myEventSourcedAggregateRoot.ChangeValue(33);
-        await Task.Delay(1);
-        otherEventSourceAggregateRoot.ChangeValue(222);
-        await Task.Delay(1);
-        otherEventSourceAggregateRoot.ChangeValue(333);
+        await Task.Delay(10);
+        myEventSourcedAggregateRoot.ChangeValue(22);
 
-        await this.AppendEvents<MyEventSourcedAggregateRoot>(myEventSourcedAggregateRoot);
+        // Order of storage: 111, 11, 22
         await this.AppendEvents<OtherEventSourceAggregateRoot>(otherEventSourceAggregateRoot);
+        await this.AppendEvents<MyEventSourcedAggregateRoot>(myEventSourcedAggregateRoot);
 
         var eventPublisher = A.Fake<Func<object, CancellationToken, Task>>();
         var eventStore = new InMemoryEventStore(this.eventStoreConfiguration);
         await eventStore.ReplayAll(eventPublisher, default);
 
         A.CallTo(() => eventPublisher.Invoke(A<object>._, A<CancellationToken>._))
-            .MustHaveHappened(6, Times.Exactly);
+            .MustHaveHappened(3, Times.Exactly);
 
         A.CallTo(() => eventPublisher.Invoke(
-                A<MyEvent>.That.Matches(v => v.Value == 11), A<CancellationToken>._)).MustHaveHappened()
+                A<OtherEvent>.That.Matches(v => v.Value == 111), A<CancellationToken>._)).MustHaveHappened()
             .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<MyEvent>.That.Matches(v => v.Value == 22), A<CancellationToken>._)).MustHaveHappened())
+                A<MyEvent>.That.Matches(v => v.Value == 11), A<CancellationToken>._)).MustHaveHappened())
             .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<OtherEvent>.That.Matches(v => v.Value == 111), A<CancellationToken>._)).MustHaveHappened())
-            .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<MyEvent>.That.Matches(v => v.Value == 33), A<CancellationToken>._)).MustHaveHappened())
-            .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<OtherEvent>.That.Matches(v => v.Value == 222), A<CancellationToken>._)).MustHaveHappened())
-            .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<OtherEvent>.That.Matches(v => v.Value == 333), A<CancellationToken>._)).MustHaveHappened());
+                A<MyEvent>.That.Matches(v => v.Value == 22), A<CancellationToken>._)).MustHaveHappened());
     }
 
     private Task<IEventStream> CreateEventStream<TAggregateRoot>()

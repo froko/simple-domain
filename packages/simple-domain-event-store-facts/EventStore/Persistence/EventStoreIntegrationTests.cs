@@ -96,44 +96,33 @@ public class EventStoreIntegrationTests : IAsyncLifetime
     }
 
     [EventStoreFact]
-    public async Task ReplaysAllEventsInOrderOfOccurrence()
+    public async Task ReplaysAllEventsInOrderOfStorage()
     {
         var myEventSourcedAggregateRoot = new MyEventSourcedAggregateRoot("my-1");
-        var otherEventSourcedAggregateRoot = new OtherEventSourceAggregateRoot("other-1");
+        var otherEventSourceAggregateRoot = new OtherEventSourceAggregateRoot("other-1");
 
+        // Order of occurrence (timestamps): 11, 111, 22
         myEventSourcedAggregateRoot.ChangeValue(11);
-        await Task.Delay(1);
+        await Task.Delay(10);
+        otherEventSourceAggregateRoot.ChangeValue(111);
+        await Task.Delay(10);
         myEventSourcedAggregateRoot.ChangeValue(22);
-        await Task.Delay(1);
-        otherEventSourcedAggregateRoot.ChangeValue(111);
-        await Task.Delay(1);
-        myEventSourcedAggregateRoot.ChangeValue(33);
-        await Task.Delay(1);
-        otherEventSourcedAggregateRoot.ChangeValue(222);
-        await Task.Delay(1);
-        otherEventSourcedAggregateRoot.ChangeValue(333);
 
+        // Order of storage: 111, 11, 22
+        await AppendEvents<OtherEventSourceAggregateRoot>(otherEventSourceAggregateRoot);
         await AppendEvents<MyEventSourcedAggregateRoot>(myEventSourcedAggregateRoot);
-        await AppendEvents<OtherEventSourceAggregateRoot>(otherEventSourcedAggregateRoot);
 
         var eventPublisher = A.Fake<Func<object, CancellationToken, Task>>();
         var eventStore = new EventStoreStore(new EventStoreClientFactory(ConnectionString), TypeNameStrategy.Loose);
         await eventStore.ReplayAll(eventPublisher, default);
 
-        A.CallTo(() => eventPublisher.Invoke(A<object>._, A<CancellationToken>._)).MustHaveHappened(6, Times.OrMore);
-
+        // $all also contains the events of the other tests, so only the relative order is checked
         A.CallTo(() => eventPublisher.Invoke(
-                A<MyEvent>.That.Matches(v => v.Value == 11), A<CancellationToken>._)).MustHaveHappened()
+                A<OtherEvent>.That.Matches(v => v.Value == 111), A<CancellationToken>._)).MustHaveHappened()
             .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<MyEvent>.That.Matches(v => v.Value == 22), A<CancellationToken>._)).MustHaveHappened())
+                A<MyEvent>.That.Matches(v => v.Value == 11), A<CancellationToken>._)).MustHaveHappened())
             .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<OtherEvent>.That.Matches(v => v.Value == 111), A<CancellationToken>._)).MustHaveHappened())
-            .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<MyEvent>.That.Matches(v => v.Value == 33), A<CancellationToken>._)).MustHaveHappened())
-            .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<OtherEvent>.That.Matches(v => v.Value == 222), A<CancellationToken>._)).MustHaveHappened())
-            .Then(A.CallTo(() => eventPublisher.Invoke(
-                A<OtherEvent>.That.Matches(v => v.Value == 333), A<CancellationToken>._)).MustHaveHappened());
+                A<MyEvent>.That.Matches(v => v.Value == 22), A<CancellationToken>._)).MustHaveHappened());
     }
 
     private static async Task DeleteEventStream(EventStoreClient client, string streamName)
