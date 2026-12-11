@@ -25,7 +25,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <!-- Set by scripts/release.sh during a release; do not change manually -->
-    <Version>3.0.0</Version>
+    <Version>4.0.0</Version>
   </PropertyGroup>
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <!-- Deterministic, reproducible builds with normalized source paths in CI -->
