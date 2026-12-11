@@ -16,7 +16,8 @@ public interface IEventStore
         where TAggregateRoot : EventSourcedAggregateRoot;
 
     /// <summary>
-    /// Replays all events which are stored in the event store.
+    /// Replays all events which are stored in the event store, across all aggregate roots,
+    /// in the order in which they were stored (not by their timestamps).
     /// </summary>
     /// <param name="publishEvent">The callback to publish a single event.</param>
     /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
