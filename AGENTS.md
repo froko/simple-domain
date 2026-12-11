@@ -198,7 +198,10 @@ release on their own.
   Non-.NET files are formatted with Prettier (`@froko/prettier-config`).
 - Commit messages and PR titles follow
   [Conventional Commits](https://www.conventionalcommits.org/) (enforced on
-  PRs). Releases are created by `semantic-release` via the manually triggered
+  PRs). `main` is protected: changes go through pull requests (squash or rebase
+  merge), never direct pushes. Don't use `pull_request_target` in workflows —
+  GitHub blocks it in public repositories by default; use `pull_request`.
+  Releases are created by `semantic-release` via the manually triggered
   `Release` workflow (see [Release process](#release-process)).
 - Common tasks: `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm format`,
   `pnpm restore`, `pnpm all` (lint + build + test) and `pnpm affected`. CI runs
