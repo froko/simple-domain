@@ -8,7 +8,9 @@
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="EventStore.Client.Grpc.Streams" Version="23.3.9" />
     <PackageVersion Include="FakeItEasy" Version="9.0.1" />
+    <!-- Do not upgrade to 8.x or later: those versions require a commercial license. -->
     <PackageVersion Include="FluentAssertions" Version="7.2.0" />
+    <!-- Do not upgrade to 9.x or later: those versions require a commercial license. -->
     <PackageVersion Include="MassTransit" Version="8.5.2" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
