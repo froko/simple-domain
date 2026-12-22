@@ -27,7 +27,7 @@ Solution file: `packages/SimpleDomain.slnx`.
 | Nx project                        | Project file                           | Purpose                                                                                   |
 | --------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `simple-domain`                   | `SimpleDomain.csproj`                  | Core framework (aggregate roots, event sourcing, repository, DI setup). **NuGet package** |
-| `simple-domain-event-store`       | `SimpleDomain.EventStore.csproj`       | EventStoreDB persistence for SimpleDomain. **NuGet package**                              |
+| `simple-domain-event-store`       | `SimpleDomain.EventStore.csproj`       | KurrentDB persistence for SimpleDomain. **NuGet package**                                 |
 | `simple-domain-test-harness`      | `SimpleDomain.TestHarness.csproj`      | Harness for testing event sourced aggregate roots. **NuGet package**                      |
 | `simple-domain-test-doubles`      | `SimpleDomain.TestDoubles.csproj`      | Shared test doubles (aggregates, events, snapshots); internal, not packable               |
 | `simple-domain-facts`             | `SimpleDomain.Facts.csproj`            | xUnit tests for `simple-domain`                                                           |
@@ -182,11 +182,11 @@ release on their own.
   of non-test projects need XML doc comments (CS1591); C# files are UTF-8 with
   BOM. Follow the existing style (file-scoped namespaces with `using` directives
   inside the namespace, `this.` qualification).
-- Tests use xUnit, FluentAssertions and FakeItEasy. EventStoreDB integration
-  tests are marked with `[EventStoreFact]` and are skipped unless
+- Tests use xUnit, FluentAssertions and FakeItEasy. KurrentDB integration tests
+  are marked with `[EventStoreFact]` and are skipped unless
   `SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING` is set or a debugger is attached
-  (then `localhost:2113` is used). CI runs them in a separate job against an
-  EventStoreDB service container.
+  (then `localhost:2113` is used). CI runs them in a separate job against a
+  KurrentDB service container.
 - In CI (`GITHUB_ACTIONS=true`) all compiler and analyzer warnings are treated
   as errors (except NuGet vulnerability advisories NU1901–NU1904), so keep the
   build warning-free locally as well.

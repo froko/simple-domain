@@ -7,7 +7,7 @@ using Xunit;
 
 public class SimpleDomainEventStoreConfiguratorTests
 {
-    private const string ConnectionString = "esdb://admin:changeit@localhost:2113?tls=false&tlsVerifyCert=false";
+    private const string ConnectionString = "kurrentdb://admin:changeit@localhost:2113?tls=false&tlsVerifyCert=false";
 
     private readonly IServiceCollection serviceCollection = new ServiceCollection();
     private readonly SimpleDomainEventStoreConfigurator testee;

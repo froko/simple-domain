@@ -1,12 +1,12 @@
 ﻿namespace SimpleDomain.EventStore.Persistence;
 
 using System.Diagnostics.CodeAnalysis;
-using global::EventStore.Client;
+using KurrentDB.Client;
 
 [ExcludeFromCodeCoverage]
 internal class EventStoreStream<TAggregateRoot>(
     string aggregateId,
-    EventStoreClient client,
+    KurrentDBClient client,
     TypeNameStrategy typeNameStrategy
 ) : EventStream<TAggregateRoot>(aggregateId)
     where TAggregateRoot : EventSourcedAggregateRoot

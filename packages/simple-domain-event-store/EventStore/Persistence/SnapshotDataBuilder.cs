@@ -1,6 +1,6 @@
 ﻿namespace SimpleDomain.EventStore.Persistence;
 
-using global::EventStore.Client;
+using KurrentDB.Client;
 
 internal class SnapshotDataBuilder
 {

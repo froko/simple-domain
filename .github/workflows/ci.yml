@@ -77,21 +77,21 @@ jobs:
         if: ${{ !cancelled() && hashFiles('dist/coverage-report/SummaryGithub.md') != '' }}
         run: cat dist/coverage-report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
 
-  eventstore:
-    name: EventStoreDB integration tests
+  kurrentdb:
+    name: KurrentDB integration tests
     runs-on: ubuntu-latest
     services:
-      eventstore:
-        image: eventstore/eventstore:24.10
+      kurrentdb:
+        image: kurrentplatform/kurrentdb:26.2.3
         env:
-          EVENTSTORE_INSECURE: 'true'
-          EVENTSTORE_MEM_DB: 'true'
-          EVENTSTORE_CLUSTER_SIZE: 1
-          EVENTSTORE_RUN_PROJECTIONS: None
+          KURRENTDB_INSECURE: 'true'
+          KURRENTDB_MEM_DB: 'true'
+          KURRENTDB_CLUSTER_SIZE: 1
+          KURRENTDB_RUN_PROJECTIONS: None
         ports:
           - 2113:2113
     env:
-      SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING: esdb://admin:changeit@localhost:2113?tls=false&tlsVerifyCert=false
+      SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING: kurrentdb://admin:changeit@localhost:2113?tls=false&tlsVerifyCert=false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -122,8 +122,8 @@ jobs:
       - name: Restore .NET dependencies
         run: pnpm exec nx run-many -t restore -p simple-domain-event-store-facts
 
-      - name: Wait for EventStoreDB
+      - name: Wait for KurrentDB
         run: timeout 120 bash -c 'until curl -sf http://localhost:2113/health/live; do sleep 2; done'
 
-      - name: Run EventStoreDB integration tests
+      - name: Run KurrentDB integration tests
         run: pnpm exec nx test simple-domain-event-store-facts --skip-nx-cache

@@ -2,7 +2,7 @@
 
 using System.Globalization;
 using FluentAssertions;
-using global::EventStore.Client;
+using KurrentDB.Client;
 using TestDoubles;
 using Xunit;
 

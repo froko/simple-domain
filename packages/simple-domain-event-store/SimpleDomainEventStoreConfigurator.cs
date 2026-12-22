@@ -5,7 +5,7 @@ using EventStore.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
-/// The EventStore aware SimpleDomain configurator.
+/// The KurrentDB aware SimpleDomain configurator.
 /// </summary>
 /// <param name="collection"></param>
 internal sealed class SimpleDomainEventStoreConfigurator(IServiceCollection collection)

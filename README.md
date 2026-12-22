@@ -5,20 +5,20 @@ A framework which supports DDD, CQRS & EventSourcing.
 SimpleDomain gives you a small set of building blocks for event sourced domain
 models in .NET: aggregate roots whose state is derived from events, a repository
 that loads and saves them, pluggable event stores (in-memory or
-[EventStoreDB](https://www.kurrent.io/)) with snapshot support, and a test
-harness for writing expressive aggregate tests.
+[KurrentDB](https://kurrentdb.kurrent.io/kurrentdb/)) with snapshot support, and
+a test harness for writing expressive aggregate tests.
 
 ## Packages
 
 | Package                    | Description                                                                  |
 | -------------------------- | ---------------------------------------------------------------------------- |
 | `SimpleDomain`             | Core framework: aggregate roots, repository, in-memory event store, DI setup |
-| `SimpleDomain.EventStore`  | EventStoreDB persistence for SimpleDomain                                    |
+| `SimpleDomain.EventStore`  | KurrentDB persistence for SimpleDomain                                       |
 | `SimpleDomain.TestHarness` | Test harness for event sourced aggregate roots (built on FluentAssertions)   |
 
 ```bash
 dotnet add package SimpleDomain
-dotnet add package SimpleDomain.EventStore      # optional: EventStoreDB persistence
+dotnet add package SimpleDomain.EventStore      # optional: KurrentDB persistence
 dotnet add package SimpleDomain.TestHarness     # in your test project
 ```
 
@@ -87,9 +87,9 @@ services.AddSimpleDomain(config => config
     .UseInMemoryEventStore()
     .WithGlobalSnapshotStrategy(100));
 
-// EventStoreDB (requires SimpleDomain.EventStore)
+// KurrentDB (requires SimpleDomain.EventStore)
 services.AddSimpleDomain(config => config
-    .UseEventStore("esdb://admin:changeit@localhost:2113?tls=false")
+    .UseEventStore("kurrentdb://admin:changeit@localhost:2113?tls=false")
     .WithSnapshotStrategyFor<Giftcard>(50));
 ```
 
@@ -183,14 +183,23 @@ scripts/    helper scripts (e.g. new-dotnet-project.sh)
 
 - .NET SDK 10 (pinned in `global.json`)
 - Node.js 26 (see `.nvmrc`) and pnpm
-- Optional: an EventStoreDB for the EventStore integration tests. They are
-  skipped unless `SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING` is set (or a
-  debugger is attached, which uses `localhost:2113`):
+- Optional: a KurrentDB for the EventStore integration tests. They are skipped
+  unless `SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING` is set (or a debugger is
+  attached, which uses `localhost:2113`):
 
   ```bash
-  docker run -d -p 2113:2113 -e EVENTSTORE_INSECURE=true -e EVENTSTORE_MEM_DB=true eventstore/eventstore:24.10
-  SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING="esdb://localhost:2113?tls=false" pnpm exec nx test simple-domain-event-store-facts
+  docker run -d -p 2113:2113 \
+    -e KURRENTDB_INSECURE=true -e KURRENTDB_MEM_DB=true \
+    -e KURRENTDB_ENABLE_ATOM_PUB_OVER_HTTP=true -e KURRENTDB_RUN_PROJECTIONS=All \
+    kurrentplatform/kurrentdb:26.2.3
+  SIMPLEDOMAIN_EVENTSTORE_CONNECTION_STRING="kurrentdb://localhost:2113?tls=false" pnpm exec nx test simple-domain-event-store-facts
   ```
+
+  The web UI is then available at <http://localhost:2113>.
+  `ENABLE_ATOM_PUB_OVER_HTTP` and `RUN_PROJECTIONS` are only needed for the
+  legacy stream browser and the projections page. On Apple silicon the default
+  image crashes under emulation; use the tag
+  `26.2.3-experimental-arm64-10.0-noble` instead.
 
 ### Common tasks
 
