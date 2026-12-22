@@ -1,0 +1,7 @@
+windows:
+  - name: AGENT
+    panes:
+      - command: <agent>
+        focus: true
+      - split: vertical
+        command: pnpm i --frozen-lockfile && pnpm restore
