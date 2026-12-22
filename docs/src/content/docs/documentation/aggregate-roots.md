@@ -161,9 +161,9 @@ public sealed class UseCases(IEventSourcedRepository repository)
 metadata next to every event, and a `Func<object, Task>` callback that is
 invoked for every saved event.
 
-When `GetById` is called with an unknown id, the EventStoreDB implementation
-throws an `AggregateRootNotFoundException`. The in-memory event store returns an
-empty aggregate with version `-1` instead.
+When `GetById` is called with an unknown id, the KurrentDB implementation throws
+an `AggregateRootNotFoundException`. The in-memory event store returns an empty
+aggregate with version `-1` instead.
 
 ## Snapshots
 

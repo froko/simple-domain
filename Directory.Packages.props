@@ -6,7 +6,7 @@
   <ItemGroup>
     <PackageVersion Include="bbv.LambdaTale" Version="2.9.306" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
-    <PackageVersion Include="EventStore.Client.Grpc.Streams" Version="23.3.9" />
+    <PackageVersion Include="KurrentDB.Client" Version="1.6.1" />
     <PackageVersion Include="FakeItEasy" Version="9.0.1" />
     <!-- Do not upgrade to 8.x or later: those versions require a commercial license. -->
     <PackageVersion Include="FluentAssertions" Version="7.2.0" />

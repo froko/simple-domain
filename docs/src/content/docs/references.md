@@ -7,7 +7,7 @@ title: References
 
 ## CQRS & Event Sourcing
 
-- [EventStoreDB](https://www.kurrent.io/)
+- [KurrentDB](https://kurrentdb.kurrent.io/kurrentdb/)
 - [CQRS](https://martinfowler.com/bliki/CQRS.html) by Martin Fowler
 - [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) by Martin
   Fowler

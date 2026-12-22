@@ -1,7 +1,7 @@
 ﻿namespace SimpleDomain.EventStore.Persistence;
 
 using System.Diagnostics.CodeAnalysis;
-using global::EventStore.Client;
+using KurrentDB.Client;
 
 [ExcludeFromCodeCoverage]
 internal class EventStoreStore(EventStoreClientFactory factory, TypeNameStrategy typeNameStrategy) : IEventStore

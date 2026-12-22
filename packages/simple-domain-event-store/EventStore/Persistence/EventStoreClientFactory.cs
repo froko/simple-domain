@@ -1,8 +1,8 @@
 ﻿namespace SimpleDomain.EventStore.Persistence;
 
-using global::EventStore.Client;
+using KurrentDB.Client;
 
 internal class EventStoreClientFactory(string connectionString)
 {
-    public EventStoreClient Create() => new(EventStoreClientSettings.Create(connectionString));
+    public KurrentDBClient Create() => new(KurrentDBClientSettings.Create(connectionString));
 }

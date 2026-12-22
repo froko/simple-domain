@@ -2,7 +2,7 @@
 
 using FakeItEasy;
 using FluentAssertions;
-using global::EventStore.Client;
+using KurrentDB.Client;
 using TestDoubles;
 using Xunit;
 
@@ -125,7 +125,7 @@ public class EventStoreIntegrationTests : IAsyncLifetime
                 A<MyEvent>.That.Matches(v => v.Value == 22), A<CancellationToken>._)).MustHaveHappened());
     }
 
-    private static async Task DeleteEventStream(EventStoreClient client, string streamName)
+    private static async Task DeleteEventStream(KurrentDBClient client, string streamName)
     {
         var stream = client.ReadStreamAsync(Direction.Forwards, streamName, StreamPosition.Start);
         if (await stream.ReadState == ReadState.Ok)

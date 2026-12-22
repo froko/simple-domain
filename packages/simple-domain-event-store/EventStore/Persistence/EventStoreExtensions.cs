@@ -1,7 +1,7 @@
 ﻿namespace SimpleDomain.EventStore.Persistence;
 
 using System.Text;
-using global::EventStore.Client;
+using KurrentDB.Client;
 using Newtonsoft.Json;
 
 internal static class EventStoreExtensions
@@ -21,7 +21,7 @@ internal static class EventStoreExtensions
     public static EventData SerializeSnapshot(this ISnapshot snapshot, TypeNameStrategy typeNameStrategy) =>
         SnapshotDataBuilder.Initialize(snapshot, typeNameStrategy).Build();
 
-    public static IAsyncEnumerable<object> DeserializeAsEvents(this EventStoreClient.ReadStreamResult stream, int skip)
+    public static IAsyncEnumerable<object> DeserializeAsEvents(this KurrentDBClient.ReadStreamResult stream, int skip)
         => stream.Skip(skip).Select(DeserializeAsEvent);
 
     public static ISnapshot DeserializeAsSnapshot(this ResolvedEvent resolvedEvent)
